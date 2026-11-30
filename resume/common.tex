@@ -1,6 +1,6 @@
 % Shared resume layout (Pankaj's own format). The three role files set the parts that change, then load this.
 \documentclass[a4paper,10pt]{article}
-\usepackage[a4paper,left=0.5in,right=0.5in,top=0.32in,bottom=0.28in]{geometry}
+\usepackage[a4paper,left=0.45in,right=0.45in,top=0.32in,bottom=0.28in]{geometry}
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
@@ -26,7 +26,7 @@
 
 \pagestyle{empty}
 \setstretch{1.0}
-\AtBeginDocument{\fontsize{9.8}{11.6}\selectfont}
+\AtBeginDocument{\fontsize{10.5}{12.3}\selectfont}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2em}
 
@@ -36,7 +36,7 @@
 \newenvironment{bullets}{\begin{itemize}[leftmargin=1.2em, itemsep=1pt, topsep=1.5pt, partopsep=0pt, parsep=0pt]}{\end{itemize}\vspace{1pt}}
 
 % \job{Organisation}{Dates}{Role}{Place}
-\newcommand{\job}[4]{\textbf{#1}\hfill{\small #2}\\[-1pt]\hspace*{0.8em}{\small\itshape #3}\hfill{\small #4}\vspace{1pt}}
+\newcommand{\job}[4]{\textbf{#1}\ \textbar\ {\itshape #3}\if\relax\detokenize{#4}\relax\else{\small , #4}\fi\hfill{\small #2}\vspace{1pt}}
 % \project{Name}{Stack}{Links}
 \newcommand{\project}[3]{\textbf{#1} \ {\small [#3]}\hfill{\small\itshape #2}\vspace{1pt}}
 
@@ -110,7 +110,7 @@
 \section*{Experience}
 \job{Yuken (warehouse dispatch app)}{Nov 2026 -- Present}{Freelance Software Developer}{}
 \begin{bullets}
-  \item Building a barcode dispatch app: workers scan boxes into lists, managers export them (Excel, PDF); 300--400 boxes a day in testing.
+  \item Building a barcode dispatch app: workers scan boxes into lists, managers export them (Excel, PDF); 300--400 boxes/day.
 \end{bullets}
 
 \job{Prasanna Technologies Pvt.\ Ltd.}{Jun 2026}{Software Developer Intern}{}
@@ -134,7 +134,7 @@
 
 % ---------------- Research ----------------
 \section*{Research}
-\textbf{A Comparative Study of Large Language Models for Detecting Trojan Source Vulnerabilities in Software Code} (co-author, manuscript). Evaluated four LLMs on TSBench, a 3,308-program benchmark across Python, JavaScript, Go and C, for detecting Unicode-based Trojan Source attacks.
+\textbf{A Comparative Study of Large Language Models for Detecting Trojan Source Vulnerabilities in Software Code} (co-author, manuscript). Evaluated four LLMs on TSBench, a 3,308-program benchmark across Python, JavaScript, Go and C.
 
 % ---------------- Education ----------------
 \section*{Education}

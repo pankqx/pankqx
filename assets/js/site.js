@@ -35,7 +35,7 @@
     const esc = (ch) => (ch === '<' ? '&lt;' : ch === '>' ? '&gt;' : ch === '&' ? '&amp;' : ch);
     const logs = $$('.boot-log p', boot);
     const track = $('.boot-bar .track', boot), pc = $('.boot-bar .pc', boot);
-    const BAR = 28, ART = 2300, TOTAL = 4000;
+    const BAR = 28, ART = 1700, TOTAL = 3000;
     const t0 = performance.now();
     let done = false, raf = 0;
     const paint = (p) => {
@@ -267,7 +267,7 @@
     cvKey = key;
     tabs.forEach((t) => t.setAttribute('aria-selected', String(t.getAttribute('data-cvtab') === key)));
     panelDl.href = `assets/resume/${c.file}.pdf`;
-    panelDl.setAttribute('download', `${c.file}.pdf`);
+    panelDl.target = '_blank'; panelDl.rel = 'noopener';   // opening (not downloading) works in every browser, even in-app ones
     stageImg.classList.add('swap');
     setTimeout(() => {
       stageImg.src = `assets/resume/${c.file}.webp`;
@@ -300,7 +300,7 @@
       img.alt = `Resume of K S Pankaj, ${c.role}`;
       role.textContent = c.role;
       dl.href = `assets/resume/${c.file}.pdf`;
-      dl.setAttribute('download', `${c.file}.pdf`);
+      dl.target = '_blank'; dl.rel = 'noopener';
       vtabs.forEach((t) => t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === key)));
       stamp.classList.remove('go');
       stage.scrollTop = 0;

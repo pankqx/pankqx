@@ -1568,3 +1568,67 @@ html:not(.ready) .fb { opacity: 0; pointer-events: none; }
   .ct-plane, .pulse { animation: none; }
 }
 .pj-private { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); border: 1px dashed var(--rule-2); padding: 4px 8px; }
+
+/* ============ Rev W · About → Freelance (services, client work, steps, reviews, hire form) ============ */
+.fl-top { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: -8px 0 clamp(44px, 6vw, 80px); }
+.fl-top .ct-status { margin: 0; }
+.fl-h { font-size: clamp(26px, 3vw, 38px); font-weight: 800; font-stretch: 88%; letter-spacing: -.02em; line-height: 1; margin: clamp(56px, 7vw, 96px) 0 clamp(22px, 3vw, 34px); padding-top: 18px; border-top: 1px solid var(--rule); }
+.fl-top + .fl-h { margin-top: 0; }
+.fl-services .trait h3 { font-size: clamp(24px, 2.2vw, 30px); }
+.fl-for { margin-top: auto !important; padding-top: 10px; color: var(--ink-3) !important; font-size: 10.5px !important; }
+.fl-else { margin: 26px 0 0; font-size: 16px; color: var(--ink-2); }
+
+.fl-cases { display: grid; border-top: 1px solid var(--ink); }
+.fl-case { display: grid; gap: 14px 28px; padding: clamp(20px, 2.6vw, 30px) 0; border-bottom: 1px solid var(--rule); transition: background-color .3s; }
+@media (min-width: 900px) { .fl-case { grid-template-columns: 220px 1fr 230px; align-items: start; } }
+.fl-case:hover { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--signal) 6%, transparent), transparent); }
+.fl-meta { display: grid; gap: 4px; color: var(--ink-3); font-size: 10.5px; }
+.fl-meta b { color: var(--ink); font-size: 12px; font-weight: 600; }
+.fl-body h4 { margin: 0 0 8px; font-size: clamp(20px, 1.9vw, 25px); font-weight: 800; font-stretch: 90%; letter-spacing: -.015em; line-height: 1.12; }
+.fl-body p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.55; max-width: 62ch; }
+.fl-body .fl-tags { margin-top: 12px; color: var(--signal-ink); font-size: 10.5px; }
+.fl-tags a { color: inherit; }
+.fl-res { display: grid; gap: 4px; align-content: start; }
+.fl-res b { font-size: clamp(32px, 3.2vw, 44px); font-weight: 900; font-stretch: 80%; letter-spacing: -.035em; line-height: .95; color: var(--ink); }
+.fl-res span { font-size: 14px; color: var(--ink-2); line-height: 1.35; }
+.fl-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font: 500 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--signal); padding-bottom: 3px; justify-self: start; }
+.fl-link .arr { width: 12px; height: 12px; transition: transform .3s; }
+.fl-link:hover .arr { transform: translate(3px, -3px); }
+.fl-own .fl-meta span:first-of-type { color: var(--signal-ink); }
+
+.fl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: none; }
+@media (min-width: 760px) { .fl-steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .fl-steps { grid-template-columns: repeat(4, 1fr); } }
+.fl-steps li { position: relative; padding: 18px 18px 20px; background: var(--card); border: 1px solid var(--rule-2); display: grid; gap: 6px; align-content: start; }
+.fl-steps li .mono { color: var(--signal-ink); }
+.fl-steps li b { font-size: 20px; letter-spacing: -.01em; }
+.fl-steps li p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+@media (min-width: 1100px) { .fl-steps li:not(:last-child)::after { content: '→'; position: absolute; right: -11px; top: 18px; font: 14px var(--f-mono); color: var(--ink-3); background: var(--paper); line-height: 1; padding: 2px 0; } }
+
+.fl-revs { display: grid; gap: 14px; }
+@media (min-width: 860px) { .fl-revs { grid-template-columns: repeat(2, 1fr); } }
+.fl-revs:empty { display: none; }
+.fl-revs:has(.fl-rev) + .fl-empty { display: none; }
+.fl-rev { margin: 0; padding: 22px 22px 18px; background: var(--card); border: 1px solid var(--rule-2); border-left: 3px solid var(--signal); display: grid; gap: 14px; }
+.fl-rev blockquote { margin: 0; font-family: var(--f-serif); font-style: italic; font-size: clamp(20px, 2vw, 25px); line-height: 1.3; }
+.fl-rev figcaption { display: grid; gap: 2px; }
+.fl-rev figcaption .mono { color: var(--ink-3); font-size: 10.5px; }
+.fl-empty { margin: 0; padding: 18px 20px; border: 1px dashed var(--rule); color: var(--ink-2); font-size: 15.5px; }
+.fl-empty a { color: var(--ink); text-decoration-color: var(--signal); text-underline-offset: 3px; }
+
+.fl-hire { display: grid; gap: clamp(28px, 4vw, 56px); margin-top: clamp(64px, 8vw, 110px); padding-top: clamp(28px, 3vw, 40px); border-top: 1px solid var(--ink); scroll-margin-top: calc(var(--bar-h) + 16px); }
+@media (min-width: 1000px) { .fl-hire { grid-template-columns: 1fr 1fr; align-items: start; } }
+.fl-big { font-size: clamp(46px, 7vw, 96px); font-weight: 900; font-stretch: 80%; letter-spacing: -.045em; line-height: .9; margin: 0 0 20px; }
+.fl-big .serif { color: var(--signal); font-weight: 400; letter-spacing: -.02em; }
+.fl-hire-l .lede { margin-bottom: 22px; }
+.fl-hire-r { padding: clamp(18px, 3vw, 26px); border: 1px solid var(--rule-2); background: var(--card); box-shadow: 6px 6px 0 var(--signal); }
+.fl-hire-r.sent { animation: ct-sent .9s cubic-bezier(.2,.8,.2,1); }
+.fl-tabs { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--ink); margin-bottom: 6px; }
+.fl-tabs button { display: grid; place-items: center; text-align: center; padding: 0 8px; height: 40px; font: 500 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; background: none; border: 0; color: var(--ink-2); cursor: pointer; }
+.fl-tabs button[aria-selected='true'] { background: var(--ink); color: var(--paper); }
+.fl-q { padding: 12px 0 2px; font-size: 13.5px; color: var(--ink-2); }
+.fl-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.fl-ok { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+.fl-ok input { margin-top: 3px; accent-color: var(--signal); width: 16px; height: 16px; flex-shrink: 0; }
+.fl-form [aria-invalid='true'] { border-color: var(--signal) !important; }
+@media (prefers-reduced-motion: reduce) { .fl-hire-r.sent { animation: none; } }

@@ -534,6 +534,49 @@
         return Array.from(art, (ch, i) => (ch === '\n' || on.has(i)) ? ch : ' ').join('');
       } };
     },
+    /* Freelance service cards (About → Freelance) */
+    shop: () => {                       // a browser window typing a shop's address
+      const sites = ['your-shop.in', 'bakery.in', 'clinic.in', 'studio.in'];
+      let s = 0, n = 0, hold = 0;
+      return { ms: 110, next: () => {
+        const w = sites[s];
+        if (hold > 0) hold--; else if (n < w.length) n++; else { hold = 14; n = 0; s = (s + 1) % sites.length; }
+        const typed = (w.slice(0, n) + (n < w.length ? '_' : '')).padEnd(12, ' ');
+        const btn = n === w.length ? '  [ ORDER ]   ' : '  [ order ]   ';
+        return ['+--------------+', '| o o o        |', `| ${typed} |`, `|${btn}|`, '+--------------+'].join('\n');
+      } };
+    },
+    scan: () => {                       // a scan line sweeping a barcode, the box count going up
+      const code = '  || ||| | ||| ||';
+      let x = 0, boxes = 347;
+      return { ms: 90, next: () => {
+        x = (x + 1) % 18;
+        if (x === 0) boxes++;
+        const line = Array.from(code, (ch, i) => (i === x ? '#' : ch)).join('');
+        return [line, line, '  ' + '='.repeat(Math.min(x, 15)).padEnd(15, '-'), `  boxes: ${String(boxes).padStart(4, '0')}  ok`].join('\n');
+      } };
+    },
+    bot: () => {                        // a little robot blinking through jobs
+      const jobs = ['summarise', 'sort leads', 'draft email', 'tag notes', 'daily report'];
+      let f = 0, j = 0;
+      return { ms: 220, next: () => {
+        f++;
+        if (f % 14 === 0) j = (j + 1) % jobs.length;
+        const eyes = f % 9 === 0 ? '[-_-]' : '[o_o]';
+        const dots = '.'.repeat(f % 4);
+        return [`    ${eyes}`, '   /|___|\\', '    d   b', `  > ${jobs[j]}${dots}`].join('\n');
+      } };
+    },
+    grow: () => {                       // three bars growing, then starting again
+      let t = 0;
+      return { ms: 140, next: () => {
+        t = (t + 1) % 22;
+        const h = [Math.min(t, 1), Math.min(Math.max(t - 3, 0), 2), Math.min(Math.max(t - 7, 0), 3)];
+        const rows = [];
+        for (let r = 3; r >= 1; r--) rows.push('   ' + h.map((v) => (v >= r ? '##' : '  ')).join('  ') + '  ');
+        return [...rows, ' __' + h.map((v) => (v ? '##' : '__')).join('__') + '__', '   sales  ' + (t > 10 ? '^' : ' ')].join('\n');
+      } };
+    },
   };
   $$('[data-sprite]').forEach((el) => {
     const make = SPRITES[el.getAttribute('data-sprite')];
@@ -1233,6 +1276,65 @@
         fbHost.classList.add('sent'); setTimeout(() => fbHost.classList.remove('sent'), 1600);
       }).catch(() => { msg.textContent = 'Could not send. Check your internet, or email pankqx@gmail.com.'; })
         .finally(() => { send.disabled = false; });
+    });
+  }
+
+  /* =====================================================================
+     FREELANCE: "Start a project" and "Leave a review" (About → Freelance)
+     Both forms reuse the feedback table above, so nothing new is needed in
+     Supabase. They land in inbox.html with the page set to /about#hire or
+     /about#review and the message starting with [HIRE] or [REVIEW].
+     A review only goes on the site after Pankaj pastes it into about.html.
+     ===================================================================== */
+  const flBox = $('.fl-hire-r');
+  if (flBox) {
+    const tabs = $$('[data-fl-tab]', flBox);
+    const forms = $$('[data-fl-form]', flBox);
+    const show = (mode) => {
+      tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.flTab === mode)));
+      forms.forEach((f) => { f.hidden = f.dataset.flForm !== mode; });
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => { show(t.dataset.flTab); buzz(5); }));
+    $$('[data-fl-mode]').forEach((a) => a.addEventListener('click', () => show(a.dataset.flMode)));
+
+    forms.forEach((form) => {
+      const mode = form.dataset.flForm, msg = $('.fb-msg', form), send = $('.fb-send', form);
+      const picks = {};
+      form.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-q]'); if (!b) return;
+        $$(`[data-q="${b.dataset.q}"]`, form).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        picks[b.dataset.q] = b.dataset.v; buzz(5);
+      });
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (form.website.value) return;                                  // a bot filled the hidden box
+        const v = (n) => (form[n] ? form[n].value.trim() : '');
+        const need = mode === 'hire' ? ['name', 'email', 'message'] : ['name', 'message'];
+        const missing = need.filter((n) => !v(n));
+        need.forEach((n) => form[n].setAttribute('aria-invalid', String(!v(n))));
+        if (missing.length) { msg.textContent = 'Please fill in your name' + (mode === 'hire' ? ', email' : '') + ' and a few words.'; form[missing[0]].focus(); return; }
+        if (mode === 'hire' && !/^\S+@\S+\.\S+$/.test(v('email'))) { form.email.setAttribute('aria-invalid', 'true'); msg.textContent = 'That email looks off. Check it once?'; form.email.focus(); return; }
+        const last = Number(store.get('ksp-fl-at') || 0);
+        if (Date.now() - last < 30000) { msg.textContent = 'Got it already, thank you! Try again in a minute.'; return; }
+        const text = mode === 'hire'
+          ? `[HIRE] Need: ${picks.need || '-'} | When: ${picks.when || '-'} | Budget: ${v('budget') || '-'}\n\n${v('message')}`
+          : `[REVIEW] Project: ${v('project') || '-'} | OK to publish: ${form.ok.checked ? 'yes' : 'no'}\n\n${v('message')}`;
+        const contact = mode === 'hire' ? `${v('name')} · ${v('email')}` : `${v('name')}${v('role') ? ' · ' + v('role') : ''}`;
+        send.disabled = true; msg.textContent = 'Sending…';
+        fetch(FB.url + '/rest/v1/feedback', {
+          method: 'POST',
+          headers: { apikey: FB.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ projects: null, site: null, played: null, message: text.slice(0, 1500), contact: contact.slice(0, 120), page: '/about#' + mode }),
+        }).then((r) => {
+          if (!r.ok) throw new Error('send');
+          store.set('ksp-fl-at', String(Date.now()));
+          form.reset(); $$('[aria-pressed="true"]', form).forEach((x) => x.setAttribute('aria-pressed', 'false'));
+          Object.keys(picks).forEach((k) => delete picks[k]);
+          msg.textContent = mode === 'hire' ? 'Thanks! I will reply to your email within a day.' : 'Thank you! I will read it and put it up soon. 🙏';
+          flBox.classList.add('sent'); setTimeout(() => flBox.classList.remove('sent'), 1600);
+        }).catch(() => { msg.textContent = 'Could not send. Check your internet, or email pankqx@gmail.com.'; })
+          .finally(() => { send.disabled = false; });
+      });
     });
   }
 
